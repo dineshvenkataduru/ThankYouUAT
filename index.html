@@ -929,7 +929,7 @@ footer{font:400 13px/1.5 var(--body);letter-spacing:0;color:var(--muted);padding
 #goodbye .ty-uwrap{position:relative;will-change:transform}
 #goodbye .ty-uat b{display:inline-block;position:relative;font-weight:900;will-change:transform}
 #goodbye .ty-uat .m{display:inline-block;font-style:normal;background:linear-gradient(100deg,#fff1c6 0%,#f4b72e 30%,#d08a00 62%,#6f4a00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:url(#tyGrain) drop-shadow(-.02em .03em 0 #6b4700) drop-shadow(-.04em .07em .02em rgba(0,0,0,.75))}
-#goodbye .ty-uat .f{position:absolute;left:0;top:0;font-style:normal;color:var(--amber);opacity:0}
+#goodbye .ty-uat .f{position:absolute;left:0;top:0;font-style:normal;color:var(--amber);opacity:.01;will-change:opacity}
 #goodbye .ty-smoke{position:absolute;left:-.45em;right:-.45em;top:-.35em;bottom:-.35em;width:calc(100% + .9em);height:calc(100% + .7em);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,#000 62%,transparent 100%)}
 #goodbye .ty-uat .pb{display:inline-block;width:0;height:0}
 #goodbye .ty-swheel{position:absolute;left:0;top:0;opacity:0;will-change:transform}
@@ -964,6 +964,12 @@ footer{font:400 13px/1.5 var(--body);letter-spacing:0;color:var(--muted);padding
 #goodbye .ty-uat b{transform-style:preserve-3d}
 #goodbye .ty-uat .x{position:absolute;left:0;top:0;font-style:normal;pointer-events:none;transform:translateZ(calc(var(--k)*-.0105em))}
 #goodbye .ty-uat .m{filter:url(#tyGrain) drop-shadow(0 .045em .035em rgba(0,0,0,.55))}
+
+/* the name under the title, with the hidden U-A-T in amber */
+#goodbye .ty-name{position:absolute;left:0;right:0;width:auto;max-width:none;margin:0;padding-left:.16em;top:calc(50% + min(13.4vw,10.5rem)*.45 + clamp(16px,2.8vw,40px));text-align:center;font-family:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;font-weight:700;font-size:clamp(15px,min(3.1vw,2.1rem),34px);line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:rgba(237,239,242,.6);opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#goodbye .ty-name b{color:var(--amber);font-weight:900;font-size:1.24em;line-height:0;letter-spacing:.1em}
+#goodbye.ty-done .ty-name{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#goodbye .ty-name{transition:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1131,7 +1137,7 @@ footer{font:400 13px/1.5 var(--body);letter-spacing:0;color:var(--muted);padding
   <path d="M-62 -74 A96 96 0 0 1 -20 -94" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3.5" stroke-linecap="round"/>
   <path d="M42 -90 A99 99 0 0 1 80 -58" fill="none" stroke="#F2A900" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/>
   <path d="M-72 62 A99 99 0 0 0 -38 88" fill="none" stroke="#3FBFA0" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
-</svg><span class="ty-word ty-c" data-k="U" aria-hidden="true">U</span></h2></section></main>
+</svg><span class="ty-word ty-c" data-k="U" aria-hidden="true">U</span></h2><p class="ty-name" id="tyName" aria-label="Aduru Venkat Dinesh"><span aria-hidden="true">— Adur<b>u</b> Venk<b>at</b> Dinesh</span></p></section></main>
 <footer><span>Dinesh’s Garage, the final drive</span><span>Made with gratitude, Chennai, India</span></footer>
 <script>window.__lay=(()=>{const f=[];let q=0;const run=()=>{q=0;f.forEach(g=>g())},go=()=>{if(!q)q=requestAnimationFrame(run)};try{new ResizeObserver(go).observe(document.documentElement)}catch(e){}addEventListener("resize",go);addEventListener("load",go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);return g=>f.push(g)})();</script>
 <script>
@@ -1981,21 +1987,22 @@ function smoke(cv,cs,t0,my){
     if(t<6.4)requestAnimationFrame(f);else cx.clearRect(0,0,cw,ch);
   })();
 }
-function finalState(){clear();sec.classList.remove('ty-pre','ty-hold');title.querySelectorAll('[style*="transition-delay"]');ang=0;setRot();startSpin()}
-function reset(){run++;clear();sec.classList.add('ty-pre','ty-hold');ang=0;setRot()}
+function finalState(){clear();sec.classList.remove('ty-pre','ty-hold');sec.classList.add('ty-done');title.querySelectorAll('[style*="transition-delay"]');ang=0;setRot();startSpin()}
+function reset(){run++;clear();sec.classList.add('ty-pre','ty-hold');sec.classList.remove('ty-done');ang=0;setRot()}
 async function play(){
-  const my=++run,ok=()=>my===run;clear();sec.classList.add('ty-pre','ty-hold');
+  const my=++run,ok=()=>my===run;clear();sec.classList.add('ty-pre','ty-hold');sec.classList.remove('ty-done');
   try{await document.fonts.load('900 100px "Big Shoulders Display"')}catch(e){}fit();if(!ok())return;
   stage.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tyGrain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".7" intercept=".5"/><feFuncG type="linear" slope=".7" intercept=".5"/><feFuncB type="linear" slope=".7" intercept=".5"/></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="b"/><feComposite in="b" in2="SourceAlpha" operator="in"/></filter></svg><div class="ty-uwrap"><div class="ty-uat"><b><i class="m">U</i><i class="f" aria-hidden="true">U</i></b><b><i class="m">A</i><i class="f" aria-hidden="true">A</i></b><b><i class="m">T</i><i class="f" aria-hidden="true">T</i></b></div><canvas class="ty-smoke"></canvas></div><div class="ty-swheel">'+mk()+'</div>';
   const L=[...stage.querySelectorAll('.ty-uat b')],wh=stage.querySelector('.ty-swheel'),rots=[...wh.querySelectorAll('.ty-rot')];
   L[0].insertAdjacentHTML('beforeend','<i class="pb"></i>');
-  /* movie-poster turn: each letter is a solid slab; it shows its back first and swings round to face the front */
+  /* movie-poster turn: each letter is a solid slab, already turned about 70 degrees off (never its back), easing slowly round to face the front */
   L.forEach((b,i)=>{
     const ch=b.querySelector('.m').textContent;let h='';
     for(let k=1;k<=16;k++){const f=(k-1)/15,c=[201,139,5].map((v,j)=>Math.round(v+([46,30,0][j]-v)*f));h+='<i class="x" aria-hidden="true" style="--k:'+k+';color:rgb('+c+')">'+ch+'</i>'}
     b.insertAdjacentHTML('afterbegin',h);
     A(b,[{visibility:'hidden'},{visibility:'visible'}],{duration:1,delay:i*500});
-    A(b,[{transform:'rotateY(165deg) rotateX(-5deg)'},{transform:'rotateY(0deg) rotateX(0deg)'}],{duration:3800,delay:i*500,easing:'cubic-bezier(.42,.12,.3,1)'});
+    const turn=A(b,[{transform:'rotateY('+[72,69,66][i]+'deg) rotateX(-3deg)'},{transform:'rotateY(0deg) rotateX(0deg)'}],{duration:4400,delay:i*500,easing:'cubic-bezier(.36,.02,.18,1)'});
+    turn.finished.then(()=>{if(my!==run)return;const xs=[...b.querySelectorAll('.x')];xs.forEach(x=>A(x,[{opacity:1},{opacity:0}],{duration:500}));setTimeout(()=>{if(my!==run)return;xs.forEach(x=>x.remove());b.style.transformStyle='flat'},560)}).catch(()=>{});
   });
   let sr=stage.getBoundingClientRect();const snap=()=>{sr=stage.getBoundingClientRect()},cen=r=>({x:r.left+r.width/2-sr.left,y:r.top+r.height/2-sr.top});
   const uw=stage.querySelector('.ty-uwrap'),t0=performance.now();
@@ -2010,12 +2017,12 @@ async function play(){
   const cy=base-D/2+D*.012;
   wh.style.width=wh.style.height=D+'px';
   const startX=-D*1.3,hitX=U.left-sr.left-D/2+D*.03,rot=d=>d/(Math.PI*D)*360;
-  const WA=(fr,o)=>{const a=A(wh,fr.map(f=>({transform:`translate(${f.x-D/2}px,${f.y-D/2}px) scale(${f.s})`,offset:f.offset})),o);rots.forEach(g=>A(g,fr.map(f=>({transform:`rotate(${f.r}deg)`,offset:f.offset})),o));return a};
+  const WA=(fr,o)=>{const a=A(wh,fr.map(f=>({transform:`translate(${f.x-D/2}px,${f.y-D/2}px) scale(${f.s})`,offset:f.offset,easing:f.e||'linear'})),o);rots.forEach(g=>A(g,fr.map(f=>({transform:`rotate(${f.r}deg)`,offset:f.offset,easing:f.e||'linear'})),o));return a};
   wh.style.opacity=1;
   const hitRot=rot(hitX-startX);
-  const roll=WA([{x:startX,y:cy,r:0,s:1},{x:hitX,y:cy,r:hitRot,s:1}],{duration:1500,easing:'cubic-bezier(.45,.05,.75,.9)'});
+  const roll=WA([{x:startX,y:cy,r:0,s:1,e:'cubic-bezier(.45,.05,.75,.9)'},{x:hitX,y:cy,r:hitRot,s:1}],{duration:1500});
   await roll.finished.catch(()=>{});if(!ok())return;
-  WA([{x:hitX,y:cy,r:hitRot,s:1},{x:hitX-D*.14,y:cy,r:hitRot-30,s:1},{x:hitX-D*.04,y:cy,r:hitRot-8,s:1}],{duration:380,easing:'ease-out'});
+  WA([{x:hitX,y:cy,r:hitRot,s:1,e:'cubic-bezier(.12,.7,.3,1)'},{x:hitX-D*.14,y:cy,r:hitRot-30,s:1,e:'cubic-bezier(.4,0,.3,1)'},{x:hitX-D*.04,y:cy,r:hitRot-8,s:1}],{duration:380});
   L.forEach((l,i)=>A(l,[{transform:'none'},{transform:`translateX(${14-i*3}px) rotate(${4-i}deg)`,offset:.35},{transform:'none'}],{duration:360,easing:'ease-out'}));
   await sleep(300);if(!ok())return;
   snap();const real={};title.querySelectorAll('[data-k]').forEach(e=>real[e.dataset.k]=e);
@@ -2023,12 +2030,12 @@ async function play(){
   sec.classList.remove('ty-pre');
   const Fs=parseFloat(getComputedStyle(title).fontSize),sc=Fs/F0,fly=[];
   [['U',0],['A',1],['T',2]].forEach(([k,i],j)=>{const t=cen(real[k].getBoundingClientRect()),f=loc[i],dx=t.x-f.x,dy=t.y-f.y;
-    L[i].querySelectorAll('.x').forEach(x=>A(x,[{opacity:1},{opacity:0}],{duration:500,delay:j*110}));const mm=L[i].querySelector('.m'),ff=L[i].querySelector('.f');A(mm,[{opacity:1},{opacity:0}],{duration:500,delay:j*110});A(ff,[{opacity:0},{opacity:1}],{duration:500,delay:j*110});
+    const mm=L[i].querySelector('.m'),ff=L[i].querySelector('.f');A(mm,[{opacity:1},{opacity:0}],{duration:500,delay:j*110});A(ff,[{opacity:0},{opacity:1}],{duration:500,delay:j*110});
     fly.push(A(L[i],[{transform:'none'},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(${(1+sc)/2}) rotate(${(j?-1:1)*8}deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:1050,delay:j*110,easing:'cubic-bezier(.3,.7,.25,1)'}))});
   const orc=oEl.getBoundingClientRect(),ot=cen(orc),s2=orc.height/D,x1=hitX-D*.04,r1=hitRot-8,rEnd=r1+rot(ot.x-x1);
   const wroll=WA([{x:x1,y:cy,r:r1,s:1},{x:(x1+ot.x)/2,y:(cy+ot.y)/2-D*.25,r:r1+rot(ot.x-x1)/2,s:(1+s2)/2,offset:.5},{x:ot.x,y:ot.y,r:rEnd,s:s2}],{duration:1500,delay:380,easing:'cubic-bezier(.35,.1,.25,1)'});
   await Promise.all([...fly.map(f=>f.finished),wroll.finished]).catch(()=>{});if(!ok())return;
-  ang=((rEnd%360)+360)%360;setRot();sec.classList.remove('ty-hold');clear();startSpin();
+  ang=((rEnd%360)+360)%360;setRot();sec.classList.remove('ty-hold');clear();startSpin();sec.classList.add('ty-done');
 }
 if(mqR.matches||!('IntersectionObserver' in window)){vis=true;finalState()}
 else{
